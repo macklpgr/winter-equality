@@ -8,7 +8,7 @@ This paper cuts the inequality into slices. Take a point x of P and a direction 
 
 Adding up over all heights gives Winter's inequality back. For origin-symmetric P it also follows that the volume of a ball in the Funk geometry of P, centred at the origin and divided by the number of flags, is largest for Hanner polytopes, whatever the radius. This is one limiting case, for polytopes, of a conjecture of Faifman, Vernicos and Walsh.
 
-- The paper: [PDF](paper/main.pdf), [source](paper/main.tex)
+- The paper: [PDF](paper/main.pdf), [source](paper/main.tex), [Hexagon 2612.10290](https://hexagonmath.org/2612.10290), [interactive page](https://onlytheorems.com/paper/winter-equality)
 - The Lean proof of the equality cases: [Audit.lean](lean/Audit.lean) has the statements with their definitions written out
 - Tests: [equality.py](check/equality.py), [heights.py](check/heights.py), with their [output](check/output.txt)
 
