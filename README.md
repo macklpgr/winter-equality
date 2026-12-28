@@ -14,7 +14,7 @@ Adding up over all heights gives Winter's inequality back. For origin-symmetric 
 
 ## Earlier work
 
-Winter conjectured that equality in his inequality holds exactly for faces of Hanner polytopes. [Zihan Huang proved this first](https://doi.org/10.5281/zenodo.25237831), in a preprint of 15 December 2026 with a Lean proof. We found our proof independently, before we knew of Huang's, and include it because the theorem above uses it. The paper says where the two agree and differ. [Jiménez Cuevas](https://arxiv.org/abs/2612.27953) had proved the conjecture up to dimension four and for zonotopes.
+Winter conjectured that equality in his inequality holds exactly for faces of Hanner polytopes. [Zichen Huang proved this first](https://doi.org/10.5281/zenodo.25237831), in a preprint of 15 December 2026 with a Lean proof. We found our proof independently, before we knew of Huang's, and include it because the theorem above uses it. The paper says where the two agree and differ. [Jiménez Cuevas](https://arxiv.org/abs/2612.27953) had proved the conjecture up to dimension four and for zonotopes.
 
 ## Check it yourself
 
