@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it.
+title: "Winter's flag inequality at every height"
+type: software
+authors:
+  - family-names: Grenfell
+    given-names: Mack
+    orcid: https://orcid.org/0009-0009-6690-5121
+version: 1.0.0
+date-released: 2026-12-28
+license: MIT
+repository-code: https://github.com/macklpgr/winter-equality

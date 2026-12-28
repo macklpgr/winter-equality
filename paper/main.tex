@@ -1,0 +1,740 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Winter's flag inequality at every height},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Flags of polytopes, difference bodies, Funk geometry and Hanner polytopes},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Winter's flag inequality at every height}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\vtx}{\operatorname{vert}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\Fl}{F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\dto}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\repo}{https://github.com/macklpgr/winter-equality}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\linespread{1.065}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Winter's flag inequality at every height\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{12pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+Winter proved that a convex $d$-polytope $P$ with $\Fl(P)$ complete flags satisfies
+$|P|\,|(P-P)^\circ|\le \Fl(P)/(d!)^2$. For a point $x$ of $P$ and a functional $u$ in
+$(P-P)^\circ$, consider the relative height of $x$ between the two supporting hyperplanes
+of $P$ with normal $u$. We show that the inequality holds at every height separately: the
+density of the heights is at most $\Fl(P)/(d!)^2$ times a fixed probability density $k_d$.
+If $P$ is affinely equivalent to a face of a Hanner polytope, there is equality at every
+height. For all other polytopes the inequality is strict at every height.
+For origin-symmetric $P$ it follows that the volume of a centred Funk ball divided by the
+number of flags is largest for Hanner polytopes, at every radius. This is the case
+$R\to\infty$, for polytopes, of a conjecture of Faifman, Vernicos and Walsh on the ratio of
+the volumes of two balls. The equality cases of Winter's inequality were determined
+by Huang. We include another proof, checked in Lean, which adds a condition on
+pairs of disjoint faces.\par\endgroup
+
+\section{Introduction}
+Let $P$ be a convex polytope of dimension $d\ge1$, and identify its affine hull with $\R^d$.
+A complete flag of $P$ is a chain of faces $F_0\subset\cdots\subset F_d=P$ with $\dim F_i=i$.
+Write $\Fl(P)$ for the number of complete flags, $|\cdot|$ for volume and $Q_P=(P-P)^\circ$
+for the polar of the difference body. Winter \cite{winter} proved that
+\begin{equation}\label{eq:winter}
+        |P|\, |Q_P| \ \le\ \frac{\Fl(P)}{(d!)^2}.
+\end{equation}
+We refine this inequality. For a linear functional $u\ne0$ let
+$w_P(u)=\max_P u-\min_P u$ be the width of $P$ in the direction $u$, so that
+$Q_P=\{u:w_P(u)\le1\}$, and let
+\[
+      z_P(x,u)=\frac{u(x)-\min_P u}{w_P(u)}\in[0,1]\qquad(x\in P)
+\]
+be the relative height of $x$. Let $a_u$ be the continuous density on $(0,1)$ of the relative height of a
+point of $P$, that is, $\int_0^z a_u=|\{x\in P:z_P(x,u)\le z\}|$, and put
+\begin{equation}\label{eq:h}
+      h_P(z)=\int_{Q_P}a_u(z)\,du\qquad(0<z<1).
+\end{equation}
+Up to the factor $w_P(u)/|u|$ the number $a_u(z)$ is the volume of the section of $P$ at
+relative height $z$. The integral of $h_P$ over $(0,1)$ is $|P|\,|Q_P|$.
+
+The comparison is with a probability density $k_d$ on $(0,1)$. Let
+$\lambda=(\lambda_0,\dots,\lambda_d)$ be uniform on the standard simplex
+$\{\lambda_j\ge0,\ \sum_j\lambda_j=1\}$ and let $\beta_1,\dots,\beta_{d-1}$ be independent
+and uniform on $[0,1]$. Then $k_d$ is the density of
+$\lambda_0+\lambda_1\beta_1+\cdots+\lambda_{d-1}\beta_{d-1}$. For example
+\[
+     k_1(z)=1,\qquad k_2(z)=-2\bigl(z\log z+(1-z)\log(1-z)\bigr).
+\]
+
+A \emph{Hanner polytope} is obtained from origin-symmetric segments by Cartesian products
+and free sums. The free sum of two origin-symmetric polytopes in complementary linear
+subspaces is the convex hull of their union. We call $P$ a \emph{Hanner face} if it is
+affinely equivalent to a nonempty face of a Hanner polytope. The whole polytope counts as a
+face. Let
+\[
+      D(P)=\frac{\Fl(P)}{(d!)^2}-|P|\,|Q_P|\ \ge 0 .
+\]
+
+\begin{theorem}\label{thm:heights}
+Let $P$ be a polytope of dimension $d\ge1$. Then
+\begin{equation}\label{eq:heights}
+      h_P(z)\ \le\ \frac{\Fl(P)}{(d!)^2}\,k_d(z)\qquad\text{for every }0<z<1 .
+\end{equation}
+If $P$ is a Hanner face, there is equality for every $z$. Otherwise the inequality is strict for
+every $z$. In all cases
+\begin{equation}\label{eq:tail}
+  \int_{|2z-1|\ge t}\Bigl(\frac{\Fl(P)}{(d!)^2}k_d(z)-h_P(z)\Bigr)dz\ \ge\ (1-t)^dD(P)
+     \qquad(0\le t\le1).
+\end{equation}
+\end{theorem}
+
+Integration of \eqref{eq:heights} over $z$ gives \eqref{eq:winter}. So a loss in Winter's inequality
+is never concentrated at special heights.
+
+\subsection*{Funk balls}
+Let $K$ be an origin-symmetric convex body in $\R^d$. The ball of radius $R$ around the origin in the Funk geometry
+of $K$ is $B_K(R)=(1-e^{-R})K$, and its Holmes--Thompson volume is
+\[
+   \Vol_K(B_K(R))=\frac1{\omega_d}\int_{B_K(R)}|(K-x)^\circ|\,dx ,
+\]
+where $\omega_d$ is the volume of the Euclidean unit ball.
+Faifman, Vernicos and Walsh \cite[Theorem~1.2]{fvw} proved that for a polytope
+\begin{equation}\label{eq:fvw}
+      \lim_{R\to\infty}\frac{\omega_d\Vol_P(B_P(R))}{R^d}=\frac{\Fl(P)}{(d!)^2}.
+\end{equation}
+
+\begin{corollary}\label{cor:funk}
+Let $P$ be an origin-symmetric polytope and $H$ a Hanner polytope of the same dimension $d$. For
+every $R>0$,
+\[
+     \frac{\Vol_P(B_P(R))}{\Fl(P)}\,\le\,\frac{\Vol_H(B_H(R))}{\Fl(H)},
+     \quad\text{that is,}\quad
+     \omega_d\Vol_P(B_P(R))\,\le\,\frac{\Fl(P)}{(d!)^2}\,\bigl(\log(2e^R-1)\bigr)^d .
+\]
+Equality for one value of $R$ implies that $P$ is a Hanner polytope.
+\end{corollary}
+
+Recall that $\Fl(H)=2^dd!$.
+
+By \eqref{eq:fvw} the two sides of the second inequality are asymptotically equal as $R\to\infty$, for
+every $P$. As $R\to0$ it becomes Winter's inequality for symmetric polytopes,
+\begin{equation}\label{eq:sym}
+           |P|\, |P^\circ|\ \le\ \frac{2^d\Fl(P)}{(d!)^2}.
+\end{equation}
+Faifman, Vernicos and Walsh conjectured \cite[Conjecture~10.2]{fvw} that
+\[
+     \frac{\Vol_K(B_K(R))}{\Vol_K(B_K(r))}\ \ge\ \frac{\Vol_H(B_H(R))}{\Vol_H(B_H(r))}
+     \qquad(0<r<R)
+\]
+for every origin-symmetric convex body $K$. In other words, $\Vol_K(B_K(R))/\Vol_H(B_H(R))$ should not decrease
+when $R$ grows. If $K=P$ is a polytope, this ratio tends to $\Fl(P)/\Fl(H)$ as $R\to\infty$, by \eqref{eq:fvw}, and
+Corollary~\ref{cor:funk} says that it never exceeds its limit. So the corollary is the case
+$R\to\infty$ of the conjecture for polytopes, for every $r$. The case $r\to0$, $R\to\infty$ is \eqref{eq:sym}, their
+Conjecture~10.1, which Winter proved. Correia
+\cite{correia} proved the inequality for small $R$ and certain polytopes in dimension three. We know of no
+proof for two arbitrary finite radii.
+In the other direction, Kitamura \cite{kit} proved $\Vol_P(B_P(R))\ge\Vol_H(B_H(R))$, and Fradelizi and
+Lin \cite{fl} proved it with the equality cases, for all origin-symmetric convex bodies.
+Together with Corollary~\ref{cor:funk} this gives
+\[
+   1\ \le\ \frac{\Vol_P(B_P(R))}{\Vol_H(B_H(R))}\ \le\ \frac{\Fl(P)}{2^dd!}\qquad\text{for every }R>0 .
+\]
+
+\subsection*{Equality cases}
+Let $L_X=\lin(X-X)$ be the direction space of a face $X$.
+
+\begin{theorem}\label{thm:equality}
+For a polytope $P$ of dimension $d\ge1$ the following are equivalent.
+\begin{enumerate}
+\item[\rm(i)] Equality holds in \eqref{eq:winter}.
+\item[\rm(ii)] Every nonempty face $X$ satisfies $(P-P)\cap L_X=X-X$.
+\item[\rm(iii)] $P$ is a Hanner face.
+\item[\rm(iv)] For any two disjoint nonempty faces $X,Y$ of $P$ there is an affine function on $P$
+with values in $[0,1]$ which is $0$ on $X$ and $1$ on $Y$.
+\end{enumerate}
+If $P=-P$, they are also equivalent to $P$ being a Hanner polytope, and to equality in \eqref{eq:sym}.
+\end{theorem}
+
+Winter conjectured that (i) and (iii) are equivalent, together with the symmetric version
+\cite[Conjecture~3]{winter}. Both statements were proved by Huang \cite{huang}, in a preprint of
+15~December 2026 with a Lean formalization. The proof below was found independently, before we knew of
+his. We include it because Theorem~\ref{thm:heights} uses the result, because it is short, and because it
+gives condition~(iv). Condition (ii) is dual to Huang's condition that every affine function
+on a face extends to $P$ with the same range. The two proofs share the first step,
+Lemma~\ref{lem:binary} below, which is Lemma~3.2 of \cite{huang} with the same argument. They differ
+in the induction over the type of a facet. Jim\'enez Cuevas
+\cite{jc} showed that equality passes to faces, and proved the
+conjecture for zonotopes and for $d\le4$.
+
+For origin-symmetric polytopes condition (iv) is a classical characterization of Hanner polytopes, due to
+Hanner \cite{hanner} and to Hansen and Lima \cite{hl}, see \cite[Lemma~A.2]{fl}. Here no
+symmetry is assumed. None of our arguments uses a lower bound for a volume product.
+
+Section~\ref{sec:drops} recalls Winter's proof in the form we need. Section~\ref{sec:heights} proves
+Theorem~\ref{thm:heights} and Section~\ref{sec:funk} Corollary~\ref{cor:funk}, both assuming
+Theorem~\ref{thm:equality}. The remaining sections prove Theorem~\ref{thm:equality}.
+
+\section{Drops along a flag}\label{sec:drops}
+On a fixed flag $\Phi=(F_i)_{i=0}^d$ put
+\[
+       T_\Phi(u)_i=\min_{F_{i-1}}u-\min_{F_i}u
+                       \qquad(1\le i\le d).
+\]
+These nonnegative numbers are the \emph{drops} of $u$ along $\Phi$. Their sum is
+$u(F_0)-\min_P u\le w_P(u)$.
+
+\begin{lemma}\label{lem:drops}
+For every flag $\Phi$ and every $b\in(0,\infty)^d$ there is exactly one $u=u_{\Phi,b}$ with
+$T_\Phi(u)=b$, and it depends continuously on $b$.
+\end{lemma}
+\begin{proof}
+Construct the functional successively on the spaces $L_{F_i}$. Fix it on $L_{F_{i-1}}$ and extend it
+to an affine function on $F_i$. All extensions with the same values on $F_{i-1}$ differ by multiples of a
+function that is zero on $F_{i-1}$ and positive on the rest of $F_i$. The drop $b_i$ is positive exactly if the
+minimum over the vertices of $F_i$ outside $F_{i-1}$ is below $\min_{F_{i-1}}u$, and then it is determined by
+that minimum. The minimum is a continuous, strictly increasing function of the multiple with range
+$\R$. So exactly one multiple gives the drop $b_i$, and it depends continuously on the previous data.
+\end{proof}
+
+\begin{lemma}[Winter]\label{lem:volume}
+Let $g$ be a bounded Borel function on $P\times Q_P$. For $u$ taking distinct values at the vertices of
+$P$, let $v_i(u)$ be the vertex of $F_i$ at which $u$ is minimal. Then
+\begin{equation}\label{eq:volume}
+ \int_{Q_P}\int_P g(x,u)\,dx\,du=\frac1{d!}\sum_{\Phi}\int_{T_\Phi(Q_P)}
+   \E_\lambda\, g\Bigl(\sum_{j=0}^d\lambda_jv_j(u_{\Phi,a}),\,u_{\Phi,a}\Bigr)da ,
+\end{equation}
+where $\lambda$ is uniform on the standard simplex. In particular \eqref{eq:winter} holds. There is equality in
+\eqref{eq:winter} if and only if, for every flag $\Phi$ and every $u$ whose drops along $\Phi$ are all positive,
+the vertex $F_0$ maximizes $u$ on $P$.
+\end{lemma}
+\begin{proof}
+Let $u$ take distinct values at the vertices. The simplices $\co(v_0(u),\dots,v_d(u))$, taken over
+all flags and without the degenerate ones, triangulate $P$. Indeed one obtains $P$ by coning from its
+minimal vertex over the facets that miss this vertex, and triangulates these facets by the same rule. If a drop
+is zero, two consecutive vertices coincide and the simplex is degenerate. If all drops are positive, $v_i(u)$ is
+outside $F_{i-1}$ for every $i$, and the simplex is nondegenerate.
+
+The hyperplanes on which two vertices have equal values cut the dual space into open cones. On each cone $C$ the vertices
+$v_i$ are constant, and $T_\Phi$ is linear with rows $v_{i-1}-v_i$. So its determinant is, up to sign,
+$d!$ times the volume of the simplex. By Lemma~\ref{lem:drops} the images of different cones under
+$T_\Phi$ have disjoint intersections with $(0,\infty)^d$. Now integrate over $P$ by means of the simplices, change
+variables from $u$ to $a=T_\Phi(u)$ on each cone, and add. The omitted hyperplanes, their images and the coordinate
+hyperplanes have measure zero. This gives \eqref{eq:volume}.
+
+With $g=1$ we get $|P||Q_P|=\frac1{d!}\sum_\Phi|T_\Phi(Q_P)|$. Each image is contained in the simplex
+$\{a\ge0,\sum a_i\le1\}$, whose volume is $1/d!$. This proves \eqref{eq:winter}. There is equality exactly if each image
+fills the simplex up to a set of measure zero. Suppose that some $u$ has positive drops
+along $\Phi$ whose sum is less than $w_P(u)$. After scaling, the sum is less than $1$ and the width is
+greater than $1$. By uniqueness this vector of drops is outside $T_\Phi(Q_P)$. The image is compact, so it
+misses an open part of the simplex. Conversely, if the sum always equals the width, the image contains
+every point of the open simplex. Finally, the sum equals the width exactly if $u(F_0)=\max_Pu$.
+\end{proof}
+
+\section{The density of the heights}\label{sec:heights}
+We first check that $h_P$ is a continuous function on $(0,1)$. For $d=1$ it is constant. For $d\ge2$ the
+Brunn--Minkowski theorem says that $a_u^{1/(d-1)}$ is concave on $(0,1)$. Since $\int_0^1a_u=|P|$, this implies
+$a_u\le d\,|P|$. For $u\ne0$ and $0<z<1$ the number $a_u(z)$ is continuous in $(u,z)$, so $h_P$ is
+continuous by dominated convergence. The substitution $u\mapsto-u$ gives $h_P(1-z)=h_P(z)$.
+
+Write $c(P)=\Fl(P)/(d!)^2$. Choose a complete flag $\Phi$ of $P$ uniformly, choose $b$ uniformly from
+$\{b_i>0,\ \sum_ib_i=1\}$ and $\lambda$ uniformly from the standard simplex, all independent. Put
+\[
+     \beta_j=\sum_{i>j} b_i\quad(0\le j\le d),\qquad
+     U=\sum_{j=0}^d\lambda_j\beta_j ,\qquad \rho=\frac1{w_P(u_{\Phi,b})}.
+\]
+Then $1=\beta_0>\beta_1>\cdots>\beta_d=0$, and $\beta_1,\dots,\beta_{d-1}$ are distributed as the decreasing
+rearrangement of $d-1$ independent uniform variables. The variables $\lambda_1,\dots,\lambda_{d-1}$ are
+exchangeable, so $U$ has the density $k_d$. This law does not depend on $P$. The sum of the drops of
+$u_{\Phi,b}$ is $1$, so $0<\rho\le1$. By Lemma~\ref{lem:drops}, $\rho$ is measurable.
+
+\begin{lemma}\label{lem:law}
+For every bounded Borel function $g$ on $[0,1]$,
+\begin{equation}\label{eq:law}
+   \int_0^1 g(z)h_P(z)\,dz=c(P)\,\E\bigl[\mathbf 1_{\{\lambda_d\ge1-\rho\}}\,g(U)\bigr].
+\end{equation}
+\end{lemma}
+\begin{proof}
+By definition the left side is $\int_{Q_P}\int_Pg(z_P(x,u))\,dx\,du$, and we apply \eqref{eq:volume}. Write $a=sb$ with
+$s=\sum_ia_i$. If $a$ is uniform in the simplex $\{a\ge0,\sum a_i\le1\}$, then $b$ and $s$
+are independent, $b$ is uniform and $s$ has the density $ds^{d-1}$. By homogeneity
+$u_{\Phi,sb}=s\,u_{\Phi,b}$, so $sb$ belongs to $T_\Phi(Q_P)$ exactly if $s\le\rho$. For $u=u_{\Phi,sb}$ the
+sum of the last $d-j$ drops is $u(v_j)-\min_Pu=s\beta_j$. Hence the point $x=\sum_j\lambda_jv_j$ has relative height
+$sU/(s/\rho)=\rho U$, for every $s$. Integration over $s\le\rho$ gives the factor $\rho^d$, and
+\[
+   \int_0^1 g(z)h_P(z)\,dz=c(P)\,\E\bigl[\rho^d g(\rho U)\bigr].
+\]
+Now fix $\Phi$ and $b$. Let $e_d=(0,\dots,0,1)$. The map $\lambda\mapsto\rho\lambda+(1-\rho)e_d$ takes the standard simplex onto its part
+$\{\lambda_d\ge1-\rho\}$ and multiplies volumes by $\rho^d$. Since $\beta_d=0$, it takes $U$
+to $\rho U$. This proves \eqref{eq:law}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heights}]
+Suppose first that $P$ is a simplex. If all drops of $u$ along a flag are positive, each new vertex of the flag is
+lower than all the previous ones, so $F_0$ maximizes $u$ and $\rho=1$. Therefore $h_P=c(P)k_d$ almost everywhere.
+We may thus take $k_d$ to be continuous on $(0,1)$ and symmetric under $z\mapsto1-z$.
+
+For general $P$ let $e_P=c(P)k_d-h_P$, a continuous and symmetric function. By \eqref{eq:law},
+\begin{equation}\label{eq:gap}
+   \int_0^1 g(z)e_P(z)\,dz=c(P)\,\E\bigl[\mathbf 1_{\{\lambda_d<1-\rho\}}\,g(U)\bigr].
+\end{equation}
+The right side is nonnegative for $g\ge0$, so $e_P\ge0$. This is \eqref{eq:heights}. The integral of $e_P$
+is $D(P)$. If $P$ is a Hanner face, then $D(P)=0$ by Theorem~\ref{thm:equality}, and $e_P=0$.
+
+Now let $P$ be no Hanner face, so that $D(P)>0$. Fix $\Phi$ and $b$ with $\rho<1$. The set
+$S=\{\lambda:\lambda_d<1-\rho\}$ is a convex part of the simplex with nonempty interior. The values of
+$U$ on the interior of $S$ form the interval $(\rho b_d,1)$, since $\beta_{d-1}=b_d$ is the least of the numbers $\beta_j$ with $j<d$. On
+this interval the image of the uniform measure on $S$ has a positive continuous density, because the
+sections $\{U=z\}$ of the interior of $S$ are nonempty and their volume is continuous in $z$. Call this density, normalized by the volume of
+the whole simplex, $\delta_{\Phi,b}(z)$, and set $\delta_{\Phi,b}(z)=0$ for the other $z$ and for $\rho=1$.
+
+Since $e_P$ is symmetric with positive integral, it is not zero almost everywhere on $(0,1/2)$. By \eqref{eq:gap} the event
+$\{\rho<1,\ \rho b_d<1/2\}$ has positive probability. Let $1/2\le z<1$. On this event $\delta_{\Phi,b}$ is
+continuous and positive at $z$. Let $I$ run through intervals that shrink to $z$. By Fatou's lemma
+\[
+   e_P(z)=\lim_{I\to z}\frac1{|I|}\int_Ie_P\ \ge\ c(P)\,\E\Bigl[\liminf_{I\to z}\frac1{|I|}\int_I\delta_{\Phi,b}\Bigr]
+    \ \ge\ c(P)\,\E\bigl[\mathbf 1_{\{\rho<1,\,\rho b_d<1/2\}}\,\delta_{\Phi,b}(z)\bigr]>0 .
+\]
+By symmetry $e_P>0$ on all of $(0,1)$.
+
+For \eqref{eq:tail} we may assume $0<t<1$. Fix $\Phi,b$ and let $e_0=(1,0,\dots,0)$. The map
+$\lambda\mapsto(1-t)\lambda+te_0$ takes $S$ into itself, multiplies volumes by $(1-t)^d$ and replaces
+$2U-1$ by $(1-t)(2U-1)+t$. So it takes $\{U\ge1/2\}$ into $\{2U-1\ge t\}$. By \eqref{eq:gap}
+\[
+  \int_{2z-1\ge t}e_P(z)\,dz\ \ge\ (1-t)^d\int_{1/2}^1e_P(z)\,dz=\tfrac12(1-t)^dD(P).
+\]
+The part $2z-1\le-t$ contributes the same amount.
+\end{proof}
+
+The formula for $k_2$ follows by taking $P$ to be a triangle. If $u$ has the values $0<s<1$ at its vertices,
+$a_u(z)/|P|$ equals $2z/s$ for $z\le s$ and $2(1-z)/(1-s)$ for $z\ge s$. In each of the six cones of
+$Q_P$ on which the order of the three values is fixed, the relative height $s$ of the middle vertex is uniform on $(0,1)$. So
+\[
+   k_2(z)=\int_z^1\frac{2z}{s}\,ds+\int_0^z\frac{2(1-z)}{1-s}\,ds=-2z\log z-2(1-z)\log(1-z).
+\]
+
+\section{Funk balls}\label{sec:funk}
+\begin{lemma}\label{lem:transform}
+For $0\le\tau<1$,
+\[
+    \int_0^1\bigl(1-\tau(2z-1)\bigr)^{-d}k_d(z)\,dz=\Bigl(\frac{\artanh\tau}{\tau}\Bigr)^d ,
+\]
+where the right side is $1$ for $\tau=0$.
+\end{lemma}
+\begin{proof}
+Let $C=[-1,1]^d$. A flag of $C$ starts at a vertex and frees one coordinate after the other. If all drops of $u$ are
+positive, freeing any coordinate lowers the minimum, so the first vertex maximizes $u$ and $\rho=1$. Hence $h_C=c(C)k_d$, and
+$k_d$ is the density of $z_C(x,u)$ for independent uniform $x\in C$ and $u\in Q_C$. Here
+$w_C(u)=2\sum|u_i|$ and $2z_C(x,u)-1=\sum_ip_ix_i'$, with $p_i=|u_i|/\sum_j|u_j|$ and $x_i'=\pm x_i$ according to the sign of $u_i$.
+The vector $p$ is uniform on the simplex $\{p_i\ge0,\sum p_i=1\}$ and the $x_i'$ are independent and uniform on
+$[-1,1]$. For positive numbers $c_i$ one has $\E(\sum_ip_ic_i)^{-d}=\prod_ic_i^{-1}$, as one sees by writing
+$\prod_ic_i^{-1}=\int_{(0,\infty)^d}e^{-\sum c_iy_i}dy$ in the coordinates $s=\sum y_i$, $p=y/s$. Take
+$c_i=1-\tau x_i'$ and average over the $x_i'$, using $\frac12\int_{-1}^1(1-\tau x)^{-1}dx=\artanh(\tau)/\tau$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:funk}]
+Let $\tau=1-e^{-R}$ and $V_P(\tau)=\omega_d\Vol_P(B_P(R))=\int_{\tau P}|(P-x)^\circ|\,dx$. For $x$ in the interior of $P$,
+$(P-x)^\circ$ is the image of $P^\circ$ under $y\mapsto y/(1-\langle x,y\rangle)$, which has the Jacobian
+$(1-\langle x,y\rangle)^{-d-1}$. Therefore
+\[
+     V_P(\tau)=\tau^d\int_P\int_{P^\circ}\frac{dy\,dx}{(1-\tau\langle x,y\rangle)^{d+1}} .
+\]
+Since $P-P=2P$, we have $P^\circ=2Q_P$. Put $y=2u$. The minimum of $u$ on $P$ is $-w_P(u)/2$, so
+$\langle x,y\rangle=2u(x)=w_P(u)\bigl(2z_P(x,u)-1\bigr)$. The function $a_u$ does not change if $u$ is multiplied by
+a positive number, and $Q_P=\{w_P\le1\}$. In polar coordinates $w_P(u)$ contributes
+the density $dr^{d-1}$, independent of the rest, and we get
+\[
+     V_P(\tau)=(2\tau)^d\int_0^1h_P(z)\int_0^1\frac{d\,r^{d-1}\,dr}{\bigl(1-\tau r(2z-1)\bigr)^{d+1}}\,dz
+              =(2\tau)^d\int_0^1\frac{h_P(z)\,dz}{\bigl(1-\tau(2z-1)\bigr)^{d}} .
+\]
+The inner integral was evaluated with the antiderivative $r^d(1-\tau r(2z-1))^{-d}$. Theorem~\ref{thm:heights} and
+Lemma~\ref{lem:transform} now give
+\[
+     V_P(\tau)\ \le\ \frac{\Fl(P)}{(d!)^2}\,(2\artanh\tau)^d,\qquad 2\artanh\tau=\log\frac{1+\tau}{1-\tau}=\log(2e^R-1).
+\]
+There is equality for Hanner polytopes. Otherwise the inequality is strict for every $\tau$ in $(0,1)$, because
+a symmetric Hanner face is a Hanner polytope by Theorem~\ref{thm:equality}.
+\end{proof}
+
+The proof also gives a lower bound for the difference. The function $e_P$ is symmetric about $1/2$ and
+$s\mapsto(1-\tau s)^{-d}$ is convex, so the right side exceeds $V_P(\tau)$ by at least $(2\tau)^dD(P)$.
+
+\section{Sections and supports}\label{sec:sections}
+We begin the proof of Theorem~\ref{thm:equality}. Condition (ii) will be used also for points, where it is empty.
+
+\begin{lemma}\label{lem:extend}
+Suppose that $P$ satisfies {\rm(ii)}. Then every nonempty face of $P$ satisfies {\rm(ii)}, and every affine function on
+a nonempty face $X$ extends to an affine function on $P$ with the same range.
+\end{lemma}
+\begin{proof}
+If $X\le Y\le P$, then $X-X\subseteq(Y-Y)\cap L_X\subseteq(P-P)\cap L_X=X-X$. For the second statement take $P-P$ and
+$X-X$ as unit balls on $L_P$ and $L_X$. By (ii) the second norm is the restriction of the first. The dual norm of the
+linear part of an affine function is its width. Extend the linear part by the Hahn--Banach theorem without increasing its norm, and fix the constant at
+a point of $X$. The new range contains the old one and is not longer.
+\end{proof}
+
+\begin{proposition}\label{prop:section}
+Conditions {\rm(i)} and {\rm(ii)} are equivalent.
+\end{proposition}
+\begin{proof}
+We use the criterion of Lemma~\ref{lem:volume}: along every flag with positive drops the first vertex maximizes. It
+passes to every face, since a flag of the face can be continued to $P$, and the functional can be extended with any further positive drops.
+Assume the criterion, and let $H$ be a facet of $P$ of positive dimension. Let $v$ be a functional on $L_H$ with distinct values at the
+vertices of $H$. There is a flag of $H$ along which its drops are positive: descend repeatedly to a facet that misses the current
+minimal vertex. Extend $v$ to a functional $u$ on $\R^d$ with a last drop $\varepsilon>0$. The first vertex maximizes $u$ on $H$ and
+on $P$. Hence for $y\in(P-P)\cap L_H$
+\[
+ v(y)=u(y)\le w_P(u)=w_H(v)+\varepsilon .
+\]
+Let $\varepsilon\to0$. The functionals $v$ are dense, so $(P-P)\cap L_H\subseteq H-H$. The other inclusion is clear.
+Going down along a chain of facets gives (ii).
+
+Conversely, assume (ii). We show the criterion by induction on dimension. Let $u$ have positive drops along a flag and let $H=F_{d-1}$.
+By induction and Lemma~\ref{lem:extend}, $F_0$ maximizes $u$ on $H$. Let $f$ be an affine extension of $u|_H$ to $P$ with the same range as $u|_H$.
+Then $u-f$ is a multiple of an affine function that is zero on $H$ and positive on the rest of $P$. The multiple is negative, because the minimum of
+$u$ on $P$ is less than its minimum on $H$. So $u\le f\le\max_Hu=u(F_0)$ on $P$.
+\end{proof}
+
+\begin{proposition}\label{prop:disjoint}
+{\rm(iii)} implies {\rm(iv)}, and {\rm(iv)} implies {\rm(ii)}.
+\end{proposition}
+\begin{proof}
+Condition (iv) holds for segments, and it is invariant under affine equivalence. It passes to faces by restriction. It passes to products, because
+two disjoint faces of a product have disjoint projections to one of the factors. Now let $P=U\oplus V$ be the free sum of two origin-symmetric polytopes
+with (iv), and let $X,Y$ be disjoint nonempty faces. They are proper. Each is exposed by a linear functional of maximum $1$ on $P$, so it is the convex hull of its
+intersections with $U$ and with $V$, and these are proper faces of $U$ and $V$ or empty. We choose a linear functional $\ell_U$ on $\lin U$ with values
+in $[-1,1]$ on $U$ which is $-1$ on $X\cap U$ and $1$ on $Y\cap U$. If both intersections are nonempty, take an affine function $f$ on $U$ as in (iv).
+Since $U=-U$, the function $2f-1$, with range $[-1,1]$, is linear. If only one intersection is nonempty, take a functional
+exposing a facet of $U$ that contains it, with the appropriate sign. If both are empty, take zero. Choose $\ell_V$ in the same way. The linear functional with restrictions $\ell_U$, $\ell_V$ has values
+in $[-1,1]$ on $P$, is $-1$ on $X$ and $1$ on $Y$. This proves the first implication.
+
+Assume (iv). Let $X$ be a face of positive dimension and $y$ a relative boundary point of $X-X$. A nonconstant functional on $X$ exposes a face of
+$X-X$ containing $y$, so $y=x_1-x_0$ with $x_1$ in its maximal face and $x_0$ in its minimal face. These are
+disjoint faces of $P$. By (iv) there is a functional on $L_P$ whose value at $y$ is its width on $P$, that is, its maximum over $P-P$. So $y$ is also a relative
+boundary point of $P-P$. Both $X-X$ and $(P-P)\cap L_X$ contain the origin in their relative interior, and we have shown that they have the
+same boundary point on every ray of $L_X$. This is (ii).
+\end{proof}
+
+It remains to prove that (ii) implies (iii), and the symmetric statement.
+
+\section{Binary functions}\label{sec:binary}
+From now on $P$ is a polytope, possibly a point, that satisfies
+\begin{equation*}\tag{S}\label{eq:S}
+             (P-P)\cap L_X=X-X\qquad\text{for all nonempty faces }X .
+\end{equation*}
+Let $\A(P)$ be the polytope of affine functions on $\aff P$ with values in $[0,1]$ on $P$. A function in $\A(P)$ is \emph{binary} if it has only the values $0$ and
+$1$ at the vertices of $P$. By Lemma~\ref{lem:extend} the restriction $\A(P)\to\A(X)$ is onto for every nonempty face $X$.
+
+\begin{lemma}[{\cite[Lemma~3.2]{huang}}]\label{lem:binary}
+The extreme points of $\A(P)$ are the binary functions. Every binary function on a nonempty face extends to a binary function on $P$.
+\end{lemma}
+\begin{proof}
+A function $f$ is extreme in $\A(P)$ exactly if the vertices at which it is $0$ or $1$ affinely span $\aff P$. Otherwise a
+nonzero affine function vanishing at these vertices gives a small perturbation in both directions. Conversely, both terms of a midpoint decomposition agree with $f$
+at all these vertices. In particular binary functions are extreme.
+
+We show by induction on dimension that extreme functions are binary. This is clear for a point and for constant functions. Let $f$ be extreme and not constant, and let $X$ and
+$Y$ be the faces of $P$ on which $f$ is $0$ and $1$. Both are nonempty, and together they span $\aff P$. Let $H$ be a facet that contains neither $X$ nor $Y$. Then
+$f$ is the only extension of $f|_H$ in $\A(P)$. Indeed, two extensions differ by a multiple of an affine function that is zero on $H$ and positive on the rest of $P$, and
+points of $X\setminus H$ and $Y\setminus H$ exclude both signs. So $f|_H$ is extreme in $\A(H)$: extend both terms of a midpoint decomposition to $P$, and their
+midpoint must be $f$. By induction $f$ is binary on $H$.
+
+Suppose that $0<t=f(v)<1$ at a vertex $v$. Then every facet that contains $v$ contains $X$ or $Y$. Write $v$ as an affine combination of vertices of $X$ and $Y$ and group
+the terms. Applying $f$ gives
+\[
+ v=(1-t)x+ty,\qquad x\in\aff X,\quad y\in\aff Y .
+\]
+The hyperplane of every facet through $v$ contains $x$ or $y$, hence both. The intersection of these hyperplanes is $\{v\}$, so $x=y$, contrary to
+$f(x)=0$ and $f(y)=1$.
+
+Finally, let $f$ be binary on a face $X$. Then $f$ is extreme in $\A(X)$, and the set of its extensions is a nonempty face of $\A(P)$. An extreme point of this face is a binary extension.
+\end{proof}
+
+For a facet $H$ of $P$ let its \emph{slack} be the affine function that is zero on $H$ and has maximum $1$ on $P$. It is extreme, since $H$ and a point where
+it is $1$ span $\aff P$. So all facet slacks are binary. In other words, $P$ is \emph{two-level}. The linear parts of the facet slacks of a polytope span the dual of its direction space.
+
+\begin{lemma}\label{lem:test}
+Call a binary function on $P$ a \emph{coordinate}. If all coordinates have values in $\{0,1\}$ at a point $x\in\aff P$, then $x$ is a vertex of $P$. Two points at which all coordinates agree are equal.
+\end{lemma}
+\begin{proof}
+The facet slacks are nonnegative at $x$, so $x\in P$. Write $x$ as a convex combination of vertices with positive weights. For each coordinate all these vertices have the same value as $x$.
+The facet slacks separate points, so there is only one such vertex.
+\end{proof}
+
+Let $d=\dim P\ge1$. We fix a facet $H$ and use its slack $t$ as the last coordinate,
+\[
+             P=\co\big((H,0)\cup(G,1)\big).
+\]
+The polytope $G$ represents the face opposite to $H$ in $\aff H$. We may translate it, since a shear moves the upper layer and fixes the lower one. A difference of two points of the upper layer lies in $L_H$, so \eqref{eq:S} for $H$ gives
+\begin{equation}\label{eq:width}
+                     G-G\subseteq H-H .
+\end{equation}
+Let $f$ be the slack of a facet of $H$. This facet is a ridge of $P$, contained in one other facet $K$ of $P$. The slack of $K$ is binary, zero on the ridge and $1$ at the other vertices of $H$, so it
+extends $f$. A binary extension of $f$ that varies on $G$ is unique, because any other extension differs by a multiple of $t$, and both values already occur on $G$. So it is the slack of $K$. In this case write $H^+,H^-$ for the faces of $H$ on which $f$ is $1$ and $0$, and
+$G^+,G^-$ for the faces of $G$ on which the extension is $1$ and $0$. Then
+\begin{equation}\label{eq:cross}
+                      G^+-H^+\subseteq G^- - H^- .
+\end{equation}
+Indeed the slack of $K$ has the same value at the ends of a vector from $(H^+,0)$ to $(G^+,1)$. So the vector is in $L_K$, and by \eqref{eq:S} it is a difference of two points of $K$. Its last coordinate is $1$, so these points lie in the upper and in the lower layer.
+
+\section{Product and symmetric facets}\label{sec:product}
+We prove that \eqref{eq:S} implies (iii), and that a centrally symmetric $P$ with \eqref{eq:S} is a translate of a Hanner polytope if $d\ge1$. We use induction on the dimension. Points and segments are clear.
+
+A \emph{join} $A*B$ is the convex hull of nonempty polytopes $A,B$ with $\dim(A*B)=\dim A+\dim B+1$. A proper face of a free sum of origin-symmetric polytopes is a proper face of one summand or the
+join of proper faces of both summands. This follows from the exposing functionals. So every Hanner face is a point, a translate of a Hanner polytope, a product of two Hanner faces of positive dimension, or a join of two Hanner faces, up to affine equivalence. Conversely, products and joins of Hanner faces are Hanner faces. For the join, first make each
+part a proper face of a Hanner polytope, by taking the product with a segment if necessary. Both parts are then exposed by linear functionals with maximum $1$, and the sum of these functionals exposes their join in the free sum.
+
+It suffices to write $P$, if $d\ge2$, as a product of polytopes of positive dimension, as a join, or up to translation as a free sum of origin-symmetric polytopes of positive dimension. The parts of products and joins are copies of
+faces of $P$, so they satisfy \eqref{eq:S}. If $P=U\oplus V$, all proper faces of $U$ are faces of $P$, and $X-X\subseteq(U-U)\cap L_X\subseteq(P-P)\cap L_X$ shows that $U$
+satisfies \eqref{eq:S}. So we can apply the induction hypothesis to the parts. The symmetric statement also follows. If a product is centrally symmetric, so are its factors, by projection. A
+join of dimension at least two is not centrally symmetric. Indeed vertices in different parts of a join are joined by an edge, whereas two opposite vertices are not, since their midpoint is the centre. So the reflection would map each part to
+itself, and the centre would lie in the disjoint affine hulls of both parts.
+
+Fix the facet $H$. If $G$ is a point, then $P$ is a pyramid, hence a join. We assume $\dim G>0$ from now on. By induction $H$ is a Hanner face. Write $V=\vtx P$.
+
+\begin{lemma}\label{lem:fans}
+Let $X,Y\subseteq V$ be nonempty. Say that $x$ \emph{matches} $y$ on $Y$ if $f(x)=f(y)$ for every coordinate $f$ that is not constant on $Y$.
+\begin{enumerate}
+\item[\rm(a)] If every $x\in V$ matches some $y\in Y$ on $Y$, then $P$ is, up to translation, the product of $\co Y$ and another polytope. Both have positive dimension if $1<|Y|<|V|$.
+\item[\rm(b)] If some $x\in X$ matches no $y\in Y$ on $Y$, then some affine function has a unique minimum on $X$ and attains its minimum on $Y$ at least twice.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Fix $o\in Y$ and let $Z$ be the set of vertices that match $o$ on $Y$. If $x\in V$ matches $y\in Y$, consider the point $x+o-y$. A coordinate that varies on $Y$ has the value $f(o)$ there, and a coordinate that is constant
+on $Y$ has the value $f(x)$. By Lemma~\ref{lem:test} the point is a vertex, and it belongs to $Z$. Conversely, let $y\in Y$ and $z\in Z$. At $y+z-o$ a coordinate has the value $f(y)$ if it varies on $Y$ and $f(z)$ if not. So this is a vertex. Thus
+$V=Y+Z-o$. Every coordinate is constant on $Y$ or on $Z$, and the linear parts of the coordinates separate directions. So the direction spaces of $\co Y$ and $\co Z$ meet only in zero. In particular $|V|=|Y||Z|$.
+
+(b) Let $x$ match no element of $Y$. Choose an affine function $p$ whose only minimum on $V$ is at $x$, and choose $y$ minimizing $p$ on $Y$. Some coordinate $f$ varies on $Y$ and has $f(x)\ne f(y)$. Replacing $f$ by $1-f$ if necessary, let $f(x)=0$
+and $f(y)=1$. Choose $z$ minimizing $p$ on the nonempty set $\{f=0\}\cap Y$. Then $p(z)\ge p(y)$, and
+\[
+                     p+(p(z)-p(y))f
+\]
+has a unique minimum on $X$, at $x$, and attains its minimum on $Y$ at both $y$ and $z$.
+\end{proof}
+
+\begin{proposition}\label{prop:product}
+If $H$ is a product of two polytopes of positive dimension, then so is $P$.
+\end{proposition}
+\begin{proof}
+Let $H=A\times B$. The restriction to $H$ of a coordinate depends on at most one of the two factors, since a sum of two nonconstant functions of independent variables has at least three values. So every facet inequality of $P$ involves $t$ and at most one of the two factor variables. At $t=1$ this gives
+$G=R\times S$ with $R\subseteq\aff A$ and $S\subseteq\aff B$. One of them has positive dimension, and by symmetry we assume $\dim R>0$. Fix vertices $a_0,b_0,r_0,s_0$ of $A,B,R,S$ and identify $A,B,R,S$ with the slices
+\[
+   A\times\{b_0\}\times\{0\},\quad \{a_0\}\times B\times\{0\},\quad R\times\{s_0\}\times\{1\},\quad \{r_0\}\times S\times\{1\}
+\]
+of $P$. In Lemma~\ref{lem:fans} we use the vertex sets of these slices.
+
+A coordinate that varies on $R$ does not depend on the second factor variable. So if every vertex of $A$ matches a vertex of $R$ on $R$, every vertex of $P$ does, and Lemma~\ref{lem:fans}(a) gives a product. In the same way, a coordinate that varies on $B$ does not depend on the first factor variable. So
+we are also done if every vertex of $S$ matches a vertex of $B$ on $B$.
+
+Otherwise we apply Lemma~\ref{lem:fans}(b) to $A,R$ and to $S,B$. The first application gives a linear function $p$ of the first factor variable with a unique minimum $a$ on $A$ and a minimal face $R'$ of positive dimension on $R$. The second gives a linear function $q$ of the second factor variable with a unique minimum
+$s$ on $S$ and a minimal face $B'$ of positive dimension on $B$. For a suitable number $c$ the function $p+q+ct$ has the same minimum on both layers. Its minimal face on $P$ is
+\[
+       X=\co\big((\{a\}\times B',0)\cup(R'\times\{s\},1)\big).
+\]
+There is a coordinate of $P$ that varies on the vertices of $\{a\}\times B'\times\{0\}$. Let $g$ be its linear part, a function of the second factor variable. There is a coordinate that varies on $R'\times\{s\}\times\{1\}$, with linear part $f$ in the first factor variable.
+The function $f+g$ is constant plus $g$ on the lower layer of $X$ and constant plus $f$ on the upper layer. Adding an affine function of $t$ makes it binary on $X$. By Lemma~\ref{lem:binary} it extends to a coordinate of $P$. The linear part of this coordinate is not constant on $L_{B'}$ nor on $L_{R'}$. So its restriction to
+$H$ depends on both factors, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:center}
+If $H$ is centrally symmetric, then $P$ is a product of two polytopes of positive dimension.
+\end{proposition}
+\begin{proof}
+Let the centre of $H$ be the origin of $\aff H$. Let $x$ be a vertex of $H$ and let $p$ be a linear functional on $L_H$ whose only minimum on $H$ is at $x$. Let $y$ be a vertex of $G$ minimizing $p$ on $G$. We claim that $(x,0)$ matches $(y,1)$ on the upper layer. Let $f$ be a coordinate that varies on
+the upper layer. It is not constant on $H$, since otherwise it would be a function of $t$. By symmetry $f(-h,0)=1-f(h,0)$ for $h\in H$. So the two faces of $H$ on which $f$ is $0$ and $1$ are reflections of each other. They have the same direction space and together span $\aff H$, so they are facets, and
+$f$ and $1-f$ restrict to facet slacks of $H$.
+
+Suppose that $f(x,0)\ne f(y,1)$. Replacing $f$ by $1-f$ if necessary, let $f(x,0)=0$ and $f(y,1)=1$. Then $-x\in H^+$ and $y\in G^+$, and \eqref{eq:cross} gives $y+x=z-b$ with $z\in G^-$ and $b\in H^-$. Hence
+\[
+     p(y)+p(x)=p(z)+p(-b).
+\]
+But $p(z)\ge p(y)$, and $-b$ is a point of $H^+$, so it differs from $x$ and $p(-b)>p(x)$. This is a contradiction, and the claim is proved.
+
+So every vertex of the lower layer matches a vertex of the upper layer on the upper layer. The vertices of the upper layer match themselves. Since $\dim G>0$, Lemma~\ref{lem:fans}(a) applies.
+\end{proof}
+
+\section{Join facets: the opposite face}\label{sec:join}
+It remains to treat a facet $H=A*B$, where $A$ and $B$ are Hanner faces. Embed $\aff H$ as an affine hyperplane in $E_A\oplus E_B$, where $E_A$ and $E_B$ are the linear spans of $A$ and $B$, so that $\dim E_A=\dim A+1$ and $\dim E_B=\dim B+1$. Let the \emph{mass} $m_A$ be the linear function
+on $E_A\oplus E_B$ that is $1$ on $A$ and $0$ on $E_B$, and define $m_B$ similarly. Then $\aff H=\{m_A+m_B=1\}$. The subspaces $L_A=E_A\cap\{m_A=0\}$ and $L_B$ are independent. The function $m_A$ is binary on $H$. Let $m$ be a coordinate of $P$ that extends it.
+
+A function that is binary on $A$ and is extended by zero to $B$ is binary on $H$, since $H$ is a join. If the function on $A$ is a facet slack, the extension is a facet slack of $H$. The same holds with $A$ and $B$ exchanged. We use these extensions, and their further extensions to coordinates of $P$, without further mention.
+
+\begin{lemma}\label{lem:split}
+If $L_G\subseteq L_A$ or $L_G\subseteq L_B$, then $P$ is a join.
+\end{lemma}
+\begin{proof}
+Let $L_G\subseteq L_A$. Translate $G$ into $\aff A$. In $E_A\oplus E_B\oplus\R$, with the last coordinate $t$, the set $(A,0)\cup(G,1)$ lies in $E_A\oplus\R$ and $(B,0)$ in $E_B$. All points have total mass one. So $P=\co\bigl((A,0)\cup(G,1)\bigr)*(B,0)$.
+\end{proof}
+
+\begin{lemma}\label{lem:join}
+If $P$ is not a join, then after a translation of the upper layer
+\[
+            \vtx G=\sigma R\qquad\text{with}\quad
+            R\subseteq\vtx H,\quad \sigma\in\{1,-1\}.
+\]
+\end{lemma}
+\noindent For $\sigma=-1$ the upper layer lies in the hyperplane $m_A+m_B=-1$ instead of $m_A+m_B=1$.
+\begin{proof}
+Vertices of $G$ and their values under $m$ refer to the upper layer. Let $y_1,y_2$ be vertices of $G$ with the same value of $m$. Then $y_1-y_2$ has mass zero in both blocks, so $y_1-y_2=u+v$ with $u\in L_A$ and $v\in L_B$. We claim that $u=0$ or $v=0$. Otherwise some facet slack of $A$, or its
+complement $1-f$, is a binary function $f$ on $A$ whose linear part is positive at $u$. Choose $f'$ on $B$ in the same way for $v$. The coordinates extending $f$ and $f'$ have a positive difference between $y_1$ and $y_2$. This difference is $1$. The sum of $f$ on $A$ and $f'$ on $B$ is binary on $H$, but every affine
+extension of it to $P$ has difference $2$ between $y_1$ and $y_2$. This contradicts Lemma~\ref{lem:binary}.
+
+It follows that within the group of vertices with $m=1$ all differences lie in $L_A$, or all lie in $L_B$. Indeed if $y_1-y_0\in L_A$ and $y_2-y_0\in L_B$ are both nonzero, then $y_1-y_2$ has two nonzero components. The same holds for the group with $m=0$. If $m$ is constant on $G$, then $L_G\subseteq L_A$ or $L_G\subseteq L_B$,
+and $P$ is a join by Lemma~\ref{lem:split}. So let $Y$ and $Z$ be the sets of vertices of $G$ with $m=1$ and $m=0$, both nonempty. By \eqref{eq:width}, for all $y\in Y$ and $z\in Z$
+\begin{equation}\label{eq:mass}
+                y-z=a-b\qquad\text{with } a\in\vtx A,\ b\in\vtx B .
+\end{equation}
+Indeed $y-z$ is a difference of two points $a,b$ of $H$. The function $m$ has difference $1$, so $m(a)=1$ and $m(b)=0$, that is, $a\in A$ and $b\in B$. Let $f$ be binary on $A$ and extend it by zero to $B$ and to a coordinate of $P$. Then $f(a)=f(y)-f(z)$, which is a nonnegative difference of binary values. By Lemma~\ref{lem:test}
+for $A$ the point $a$ is a vertex. For $f$ binary on $B$ we get $f(b)=f(z)-f(y)$ in the same way.
+
+\emph{The two groups do not both vary in $L_A$.} Suppose they do. Some facet slack $f$ of $A$, extended by zero to $B$ and then to a coordinate of $P$, varies on $Z$. By \eqref{eq:mass} $f(y)-f(z)=f(a)\ge0$ for all $y\in Y$, $z\in Z$. So $f=1$ on $Y$. Fix a vertex $x$ of $A$ with $f(x)=1$. By \eqref{eq:cross}, for every $y\in Y$
+\[
+      y-x=z'-h' ,\qquad f(z')=f(h')=0,\quad z'\in G,\ h'\in H .
+\]
+Since $f=1$ on $Y$, the point $z'$ lies in $\co Z$. The function $m$ has difference $0$ on the left, so $m(h')=m(z')=0$ and $h'\in B$. Now let $g$ be a facet slack of $A$, extended in the same way, that varies on $Y$. As before $g(y)-g(z)\ge0$, so $g=0$ on $Z$, and $g=0$ on $B$. Hence $g(y)-g(x)=g(z')-g(h')=0$ for all $y\in Y$, a contradiction. Exchanging $A$ and $B$,
+$Y$ and $Z$, and $m$ and $1-m$, we see that the groups do not both vary in $L_B$.
+
+So the two groups can be assigned to different blocks such that each has all its differences in the direction space of its block. A group with one element can be assigned to either block. Fix $y_0\in Y$, $z_0\in Z$ and write $y_0-z_0=a_0-b_0$ as in \eqref{eq:mass}.
+
+Suppose that $Y$ belongs to $A$ and $Z$ to $B$. For $y\in Y$ write $y-z_0=a-b$. Then $y-y_0=(a-a_0)-(b-b_0)$ is in $L_A$, so $b=b_0$ and $y-a=y_0-a_0$. For $z\in Z$ write $y_0-z=a-b$. Then $z_0-z=(a-a_0)-(b-b_0)$ is in $L_B$, so $a=a_0$ and $z-b=y_0-a_0$. After translation by $a_0-y_0$ all vertices of $G$ are vertices of $H$.
+
+Suppose that $Y$ belongs to $B$ and $Z$ to $A$. Then in $y-z_0=a-b$ we get $a=a_0$ and $y+b=y_0+b_0$. In $y_0-z=a-b$ we get $b=b_0$ and $z+a=z_0+a_0=y_0+b_0$. After translation by $-(y_0+b_0)$ all vertices of $G$ are negatives of vertices of $H$.
+\end{proof}
+
+\section{Join facets: the two signs}\label{sec:finish}
+Assume that $P$ is not a join. Then Lemma~\ref{lem:join} gives $\vtx G=\sigma R$. The description of $G$ does not depend on how $H$ is written as a join, except that the coordinates $E_A\oplus E_B$ may be decomposed differently. For every decomposition $H=A*B$ put $R_A=R\cap A$ and $R_B=R\cap B$. Both are nonempty, since otherwise $L_G\subseteq L_B$ or $L_G\subseteq L_A$, and
+$P$ is a join by Lemma~\ref{lem:split}.
+
+Let $f$ be a binary function on $A$ that is $1$ somewhere on $R_A$. Extend it by zero to $B$ and then to a coordinate of $P$. Its value at the upper vertex $\sigma r$ is $\sigma f(r)$ plus a constant, and it takes both values on $\vtx G$, since $f$ is $0$ on $R_B$. So
+\begin{equation}\label{eq:upper}
+     \text{the coordinate has the value } f(r)\text{ at }r\text{ if }\sigma=1,\qquad 1-f(r)\text{ at }-r\text{ if }\sigma=-1 .
+\end{equation}
+
+\paragraph{The case $\sigma=-1$.}
+We claim that $R_A=\vtx A$. Suppose that $S=\vtx A\setminus R_A$ is not empty. Then $\dim A>0$. There is a facet slack $f$ of $A$ that is $1$ at a vertex of $R_A$ and at a vertex $x\in S$. Otherwise every facet slack, as a linear function on $E_A$, vanishes on $R_A$ or on $S$. The facet slacks span the dual of $E_A$, since they separate the points of $\aff A$ and
+the facet inequalities of a bounded polytope have a positive linear combination that is constant and nonzero. So the linear spans of $R_A$ and $S$ would meet only in zero, $A$ would be the join of $\co R_A$ and $\co S$, and $H$ would be the join of $\co S$ and $\co R_A*B$. But $R\cap S$ is empty, a contradiction.
+
+Let $b\in R_B$. By \eqref{eq:upper} the coordinate extending $f$ is $1$ at the upper vertex $-b$, and at an upper vertex $-r$ it is $0$ only if $f(r)=1$, so only if $r\in R_A$. By \eqref{eq:cross}
+\[
+                 -b-x=-r'-h',\qquad
+                 r'\in\co R_A,\quad h'\in H .
+\]
+Compare the masses. On the left $m_A=-1$, so $m_A(h')=0$ and $h'\in B$. The components in $E_A$ give $x=r'$. But $x$ is a vertex of $A$ that is not in $R_A$, a contradiction. So $R_A=\vtx A$, and similarly $R_B=\vtx B$.
+
+Hence $P=\co\bigl((H,0)\cup(-H,1)\bigr)$. The coordinate $t$ is determined by $m_A+m_B=1-2t$. Omitting it identifies $P$ with the convex hull of $\pm A\cup\pm B$ in $E_A\oplus E_B$, so
+\[
+                 P=\co(A\cup -A)\oplus\co(B\cup -B),
+\]
+a free sum of two origin-symmetric polytopes of positive dimension.
+
+\paragraph{The case $\sigma=1$.}
+We claim that $R=\vtx H$. Suppose that a vertex $v$ of $H$ is not in $R$. Choose the decomposition $H=A*B$ such that $v\in A$ and $A$ is a point, a product of two polytopes of positive dimension, or a centrally symmetric polytope of dimension at least two. This is possible: as long as the part that contains $v$ is a join, and a segment is a join of two points, move
+the part of it that does not contain $v$ to $B$. Since $R_A$ is nonempty and $v\notin R$, $A$ is not a point.
+
+The point $(v,1)$ is not a vertex of $P$. By Lemma~\ref{lem:test} some coordinate $k$ of $P$ has $k(v,1)\notin\{0,1\}$. Let $c$ be the constant $k(w,1)-k(w,0)$. For $r\in R$ both $k(r,0)$ and $k(r,1)$ are binary, so $c\in\{0,1,-1\}$. As $k(v,0)$ is binary and $k(v,1)$ is not, either $c=1$ and
+$k(v,0)=1$, $k(r,0)=0$ for all $r\in R$, or $c=-1$ and $k(v,0)=0$, $k(r,0)=1$ for all $r\in R$. So $k$ or $1-k$ restricts to a binary function $f$ on $A$ with $f(v)=0$ and $f=1$ on $R_A$. Let $D$ be the face of $A$ on which $f=0$.
+
+Choose $r\in R_A$. There is a vertex $x\ne r$ of $A$ with $r-x\in L_D$. Indeed, if $A$ is a product, then $f$ does not depend on one of the factors. Change the component of $r$ in this factor to another vertex. Since $v\in D$, the face $D$ contains a copy of the whole factor, so the difference is in $L_D$.
+If $A$ is centrally symmetric, the faces of $A$ on which $f$ is $0$ and $1$ are opposite facets, as in the proof of Proposition~\ref{prop:center}. Let $x$ be another vertex of the facet that contains $r$.
+
+Extend $f$ by zero to $B$ and then to a coordinate of $P$, and let $W$ be the face of $P$ on which this coordinate is $0$. By \eqref{eq:upper} $W$ contains $(D,0)$, $(B,0)$ and $(R_B,1)$, and no $(r',1)$ with $r'\in R_A$. Since $R_B$ is nonempty, $L_W$ contains the vertical direction. It also contains $(r-x,0)$. By \eqref{eq:S}
+\[
+                 (r,1)-(x,0)\in(P-P)\cap L_W=W-W .
+\]
+The last coordinate is $1$, so $r-x=b'-h'$ with $b'\in\co R_B$ and $h'\in H$. Comparing $m_A$ gives $h'\in B$. So $r-x\in L_A\cap L_B=\{0\}$, a contradiction.
+
+Hence $R=\vtx H$ and $P$ is the product of $H$ and a segment. This completes the induction.\qed
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:equality}]
+Propositions~\ref{prop:section} and~\ref{prop:disjoint} and the induction show that (i)--(iv) are equivalent. Let $P=-P$. If (ii) holds, $P$ is affinely equivalent to a Hanner polytope by the symmetric statement of the induction. An affine equivalence maps centre to centre, so it is linear, and a linear image of a Hanner polytope is a Hanner polytope. Conversely, a Hanner polytope satisfies (iii).
+Finally $P-P=2P$ gives $|Q_P|=2^{-d}|P^\circ|$, so \eqref{eq:winter} becomes \eqref{eq:sym}.
+\end{proof}
+
+\section{What has been checked by computer}
+The repository
+\begin{center}\url{\repo}\end{center}
+\noindent contains a Lean~4 proof of \eqref{eq:winter}, \eqref{eq:sym} and the equivalence of (i), (ii) and (iii) in Theorem~\ref{thm:equality}, together with the symmetric case, for full-dimensional polytopes in $\R^d$. In the namespace \texttt{Kalai.Winter} the main statements are
+\begin{center}\texttt{equality\_iff\_sections},\quad \texttt{equality\_iff\_hannerFace},\quad
+\texttt{symmetric\_equality\_iff\_hanner}.\end{center}
+\noindent Parts of it are adapted from Kitamura's proof of Kalai's flag conjecture \cite{kit}. Condition (iv), Theorem~\ref{thm:heights} and Corollary~\ref{cor:funk} are not formalized.
+
+The repository also contains test programs. One checks conditions (i)--(iv) independently, in exact arithmetic, for all $0/1$-polytopes of dimension at most four, with (i) in dimension four only for those that are two-level. They agree in all cases. The other checks Theorem~\ref{thm:heights} by exact second moments of $h_P$ for standard and random polytopes of dimension at most four, and
+in floating point it checks the density for polygons and Corollary~\ref{cor:funk} for three symmetric polygons.
+
+\section*{Contributions and use of AI}
+The mathematics in this paper was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra in Codex found the proof of Theorem~\ref{thm:equality}, the comparison of distributions behind Theorem~\ref{thm:heights} with the resulting upper bound for the Funk integral, and wrote the Lean proofs and a first draft. Claude Opus~5.6 checked and rewrote all proofs, put the comparison into its pointwise form,
+related it to the conjecture of Faifman, Vernicos and Walsh, and wrote the test programs and this text. No person has checked the proofs, and the paper has not been peer reviewed.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{correia}
+T.~Correia.
+A sharp computer-assisted pairing-moment bound and small-radius Funk comparisons for symmetric 3-polytopes with at most eight vertices or facets.
+Preprint, 2026. \dto{10.5281/zenodo.24988660}.
+\bibitem{fvw}
+D.~Faifman, C.~Vernicos and C.~Walsh.
+Volume growth of Funk geometry and the flags of polytopes.
+\emph{Geom. Topol.} \textbf{29} (2025), 3773--3811.
+\dto{10.2140/gt.2025.29.3773}.
+\bibitem{fl}
+M.~Fradelizi and C.~Lin.
+On the symmetric Mahler conjecture in Funk geometry.
+Preprint, 2026. \arx{2612.35348}.
+\bibitem{hanner}
+O.~Hanner.
+Intersections of translates of convex bodies.
+\emph{Math. Scand.} \textbf{4} (1956), 65--87.
+\dto{10.7146/math.scand.a-10456}.
+\bibitem{hl}
+A.~B.~Hansen and \AA.~Lima.
+The structure of finite dimensional Banach spaces with the 3.2. intersection property.
+\emph{Acta Math.} \textbf{146} (1981), 1--23.
+\dto{10.1007/BF02392457}.
+\bibitem{huang}
+Z.~Huang.
+Equality in Winter's flag inequality and affine extension on polytopes.
+Preprint, 15 December 2026. \dto{10.5281/zenodo.25237831}.
+\bibitem{jc}
+D.~M.~Jim\'enez Cuevas.
+Boundary covering rigidity, zonotope characterization, and the complete resolution of Winter's flag-volume equality conjecture in dimensions $d\le4$.
+Preprint, 2026. \arx{2612.27953}.
+\bibitem{kit}
+K.~Kitamura.
+Funk volume and Kalai's flag conjecture. Manuscript and Lean proofs, 2026.
+\href{https://github.com/KitaKen1/funk-volume-kalai-flags}{github.com/KitaKen1/funk-volume-kalai-flags}.
+\bibitem{winter}
+M.~Winter.
+A relation between Mahler volume and flag number for convex polytopes.
+Preprint, 2026. \arx{2610.09990}.
+\end{thebibliography}
+\end{document}

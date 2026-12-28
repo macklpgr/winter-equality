@@ -1,0 +1,10 @@
+'Kalai.Winter.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Winter.symmetric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Winter.equality_iff_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Winter.equality_iff_hannerFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Winter.symmetric_equality_iff_hanner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Winter.drops_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Heights.extreme_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Heights.extend_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Heights.two_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7420 jobs).

@@ -1,0 +1,33 @@
+d=1: 1 classes of 0/1-polytopes, 1 two-level, 1 with equality; conditions (i)-(iv) agree
+d=2: 2 classes of 0/1-polytopes, 2 two-level, 2 with equality; conditions (i)-(iv) agree
+d=3: 12 classes of 0/1-polytopes, 9 two-level, 9 with equality; conditions (i)-(iv) agree
+d=4: 347 classes of 0/1-polytopes, 100 two-level, 74 with equality; conditions (i)-(iv) agree
+Second moments, exact: name, flags, D, second moment of the gap, equality
+  cube 1: 2, 0, 0, yes
+  cross-polytope 1: 2, 0, 0, yes
+  simplex 1: 2, 0, 0, yes
+  cube 2: 8, 0, 0, yes
+  cross-polytope 2: 8, 0, 0, yes
+  simplex 2: 6, 0, 0, yes
+  cube 3: 48, 0, 0, yes
+  cross-polytope 3: 48, 0, 0, yes
+  simplex 3: 24, 0, 0, yes
+  cube 4: 384, 0, 0, yes
+  cross-polytope 4: 384, 0, 0, yes
+  simplex 4: 120, 0, 0, yes
+  trapezoid: 8, 1/8, 7/288, no
+  hexagon: 12, 3/4, 7/48, no
+  prism over a triangle: 36, 0, 0, yes
+  square pyramid: 32, 0, 0, yes
+  cube with a corner cut: 60, 71/240, 11117/240000, no
+  hypersimplex (2,5): 360, 5/96, 1/160, no
+  prism over the octahedron: 384, 0, 0, yes
+  free sum of cube and segment: 384, 0, 0, yes
+  106 random polytopes in dimensions 2 to 4: the bound holds, equality only for faces of Hanner polytopes
+Densities of polygons: worst relative error for equality, least ratio gap otherwise
+  triangle and parallelograms: relative error below 1e-9 at 39 heights
+  12 random polygons: strict at 39 heights, least relative gap 0.0654
+Funk balls of symmetric polygons: tau, volume divided by the flag bound
+  square: 0.1: 1.000000, 0.5: 1.000000, 0.9: 1.000000
+  hexagon: 0.1: 0.750209, 0.5: 0.756045, 0.9: 0.785374
+  octagon: 0.1: 0.583617, 0.5: 0.591600, 0.9: 0.634032
